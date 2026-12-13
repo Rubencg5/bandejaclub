@@ -1,10 +1,10 @@
 // Reglas del entrenador de voz: la landing ofrece una prueba corta que lleva al
 // registro; el entrenador completo es solo para quien tiene cuenta.
 
-/** ID público del agente de voz (no es secreto). */
+/** ID público del agente de voz «Coach Bandeja Club» de ElevenLabs (no es secreto). */
 export const COACH_AGENT_ID: string =
   (import.meta.env["VITE_ELEVENLABS_AGENT_ID"] as string | undefined) ||
-  "agent_6101m9jt64jrfjpb3rw82548s1t6";
+  "agent_8201m9qkjpjbf68sz18kwy8znq8f";
 
 /** Duración máxima de la prueba en la landing. */
 export const DEMO_SECONDS = 60;
