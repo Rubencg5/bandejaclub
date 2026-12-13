@@ -11,7 +11,7 @@ describe("parseOverpassClubs", () => {
     ]);
     expect(clubs.map((c) => c.name)).toEqual(["Club Padel La Terraza", "Picanya Padel"]);
     expect(clubs[1]).toMatchObject({ osmId: "node/1", municipality: "Picanya", lat: 39.4, lng: -0.4 });
-    expect(clubs[0].municipality).toBeNull();
+    expect(clubs[0]?.municipality).toBeNull();
   });
 
   it("consulta solo elementos de pádel con nombre en la zona de València", () => {
