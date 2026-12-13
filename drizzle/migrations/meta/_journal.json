@@ -1,0 +1,237 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796288612631,
+      "tag": "0000_bandeja_core_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796289701360,
+      "tag": "0001_secure_visibility_and_invites",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796289726272,
+      "tag": "0002_trusted_confirmations_and_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796289793664,
+      "tag": "0003_atomic_match_save_entry",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796290104537,
+      "tag": "0004_profile_handles_and_club_rankings",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796290213940,
+      "tag": "0005_validate_match_photo_ownership",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796291046179,
+      "tag": "0006_harden_rls_and_storage_policies",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796291516774,
+      "tag": "0007_clubs_valencia_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796291647913,
+      "tag": "0008_rackets_and_user_rackets",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796291818659,
+      "tag": "0009_workouts_and_watch_connections",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796293582714,
+      "tag": "0010_grant_match_racket_workout_read",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796293996504,
+      "tag": "0011_add_padel_activity_speed_distance_metrics",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796295212624,
+      "tag": "0012_social_stories_challenges_calendar",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796295246199,
+      "tag": "0013_atomic_workout_match_link",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796295528459,
+      "tag": "0014_allow_social_notification_types",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1796295576156,
+      "tag": "0015_challenge_participant_read",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796295590960,
+      "tag": "0016_social_mutual_block_checks",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796298109132,
+      "tag": "0017_ai_background_generations",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796298408620,
+      "tag": "0018_groups_and_members",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796298429026,
+      "tag": "0019_direct_messages_and_reactions",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796303505421,
+      "tag": "0020_notify_tagged_match_players",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796310006254,
+      "tag": "0021_add_workout_hr_stream",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796310423000,
+      "tag": "0022_dm_message_requests",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796310824576,
+      "tag": "0023_dm_chat_improvements",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796311685571,
+      "tag": "0024_allow_photo_only_dm_messages",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1797003768613,
+      "tag": "0025_create_lista_espera",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1797005312156,
+      "tag": "0026_admin_roles_and_demo_flag",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1797005418793,
+      "tag": "0027_dynamic_level_rating",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1797005689515,
+      "tag": "0028_restrict_level_history_reads",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1797005801163,
+      "tag": "0029_block_future_matches",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1797006795424,
+      "tag": "0030_story_videos_mentions_reshare",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1797007341155,
+      "tag": "0031_profile_level_assessed_at",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1797007935923,
+      "tag": "0032_tournaments_and_token_bets",
+      "breakpoints": true
+    }
+  ]
+}

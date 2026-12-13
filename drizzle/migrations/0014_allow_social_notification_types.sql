@@ -1,0 +1,2 @@
+ALTER TABLE public.notifications DROP CONSTRAINT notifications_type_check;
+ALTER TABLE public.notifications ADD CONSTRAINT notifications_type_check CHECK (type IN ('like','comment','follow','match_confirmed','match_rejected','match_claimed','challenge','chat','workout_imported','workout_match_link'));

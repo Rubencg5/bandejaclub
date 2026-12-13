@@ -1,0 +1,48 @@
+# Bandeja
+- [x] Aplicar el nuevo logo negro con pelota a la app e iconos de inicio; visualización móvil/escritorio y cinco pruebas de instalación verificadas.
+- [x] Reordenar barra: Inicio, Buscar, + central, Retos, Perfil.
+- [x] Mostrar los partidos añadidos por otros jugadores en Inicio y facilitar su publicación como historia sin duplicarlos.
+- [x] Validar registro compartido entre dos cuentas, notificación, publicación y lectura de historia; navegación a 320/390/1018 px y 38 pruebas aprobadas.
+- [x] Revisar el plan subido y adoptar la versión aprobada.
+- [x] Cuentas, perfiles y partidos: validar guardado, edición, fotos y privacidad.
+- [x] Tarjetas para historias: validar generación y descarga 1080×1920.
+- [x] Social, invitaciones, bloqueo y denuncias: validar permisos.
+- [x] Estadísticas y rankings confirmados: validar cálculos.
+- [ ] Resumen semanal por email: dominio bandeja.club recibido; pendiente de verificar dominio y elegir un servicio apto para resúmenes recurrentes.
+- [x] Strava: «Prueba de una cosa» importada como Padel; webhook verificado, scope reforzado, límite descartado e importación directa sin duplicados validada.
+- [x] Registro de partidos: permisos de pala/reloj corregidos; guardado, detalle, feed, invitado e historias 1080×1920 validados también en el partido manual original.
+- [x] Historias: distancia, velocidad media/máxima y pulso máximo añadidos cuando Strava los proporciona, con selector, traducciones y pruebas visuales.
+- [x] Botones: píldoras redondeadas y relieve suave inspirados en la captura, manteniendo la paleta de Bandeja.
+- [x] Tipografía: Urbanist (alternativa abierta a Modernist) aplicada y validada en titulares, marcadores y tarjetas de historia 1080×1920.
+- [x] Comprobar móvil/escritorio, pruebas (9 aprobadas) y guardar cambios.
+- [ ] Compartir desde iOS real: pendiente de dispositivo físico; generación y descarga verificadas en navegador.
+- [x] Entreno Strava: importado sin partido; completar desde entreno con métricas, asociación atómica y prevención de duplicados validadas.
+- [x] Likes con pelota de pádel y comentarios directamente en el feed; envío y lectura comprobados.
+- [x] Historias de 24 h: publicar, ver y borrar; caducidad, imagen privada y seguidores validados.
+- [x] Retos desde el feed, chat privado y partidos reservados en calendario: validados entre dos cuentas y respetando bloqueos mutuos.
+- [x] Selector vertical de plantillas y botones uniformes; móvil/escritorio sin desbordamiento, 24 pruebas aprobadas.
+- [x] Bloque 1: Límite diario de 5 fondos IA autenticado, webhook de Strava con secreto propio y subscription_id, aislamiento RLS de watch_connections.
+- [x] Bloque 2: Rediseño visual con Inter Tight, bloques negros, píldoras y barra inferior flotante.
+- [x] Barra inferior con cuatro accesos: Inicio, Retos, `+` centrado y Perfil; Buscar, Mensajes y Grupos en la cabecera de Inicio.
+- [x] Bloque 3: 5 estilos de fondos IA guardados en almacenamiento privado y 10 plantillas adaptadas.
+- [x] Bloque 4: Comprobados los 25 clubes reales de Valencia importados de OpenStreetMap.
+- [x] Bloque 5: Grupos de jugadores, invitaciones, expulsión y rankings confirmados por periodo.
+- [x] Bloque 6: Mensajes directos, respuestas a historias con miniatura, reacciones, silenciado y denuncias.
+- [x] Bloque 7: Privacidad, condiciones, marca oficial de Strava y borrado completo de cuenta.
+- [x] Bloque 8: RLS en tablas nuevas y batería completa de pruebas (29 pruebas aprobadas).
+
+- [x] Simplificar barra inferior a cuatro accesos y mover Buscar/Grupos/Mensajes a la cabecera de Inicio.
+- [x] Mostrar seguidores y seguidos con listas accesibles desde el perfil; comprobados con dos cuentas de prueba y navegación móvil/escritorio.
+
+- [x] Simplificar Inicio, perfil, registro y pantallas sociales sin quitar funciones; agrupar detalles y unificar jerarquía visual.
+- [x] Añadir instalación PWA mínima: manifest, iconos e iOS, zonas seguras; sin service worker.
+- [x] Verificar navegación con cuatro accesos, registro corto y descarga de historia; opciones plegadas, manifest e iconos en móvil/escritorio; 35 pruebas aprobadas.
+- [ ] Instalar desde el sitio publicado en iOS/Android físico: pendiente de publicar y comprobar en un dispositivo real.
+- [x] Landing visible también con sesión iniciada, con acceso directo a la app.
+- [x] Cargar los jugadores demo del SQL subido, adaptados al esquema real y marcados como demo.
+- [x] Entrenador de la landing como ventana flotante abajo a la derecha; acceso al entrenador más visible dentro de la app.
+- [x] Perfil de administrador (Jacobo, Rubén, Mikel) con pestaña propia y métricas.
+- [x] Nivel calculado con los resultados (tipo ELO) y su evolución.
+- [x] Historias con vídeo, menciones a jugadores con aviso y resubida por el mencionado; validado con vídeo de prueba y jugadora demo.
+- [x] Cuestionario de nivel inicial en Inicio y perfil, en lugar del nivel a mano; validado con un jugador de prueba.
+- [x] Torneos certificados por el anfitrión, apuestas con tokens de juego, cuotas visibles para los jugadores y ranking.

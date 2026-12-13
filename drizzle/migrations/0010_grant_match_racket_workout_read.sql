@@ -1,0 +1,1 @@
+GRANT SELECT (user_racket_id, racket_label, workout_id) ON public.matches TO anon, authenticated;

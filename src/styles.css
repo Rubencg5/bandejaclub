@@ -1,0 +1,346 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "@fontsource-variable/inter-tight";
+@import "@fontsource-variable/inter";
+@import "tw-animate-css";
+
+/*
+ * Design system definition.
+ *
+ * Bandeja: base blanca y tinta casi negra, azul pista como color de acción
+ * y amarillo pelota solo como acento puntual (rachas, % de victorias, selección).
+ * Sin degradados ni brillos: superficies planas, tarjetas gris muy claro,
+ * bloques de tinta para cifras y botones en píldora.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root block defines the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 10px);
+  --radius-md: calc(var(--radius) - 6px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Inter Tight Variable", "Inter Variable", system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-line: var(--ink-line);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-court-line: var(--court-line);
+  --color-strava: var(--strava);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 1.25rem;
+
+  /* Base: blanco y tinta azul muy oscuro */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.186 0.029 271);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.186 0.029 271);
+
+  /* Tarjetas gris muy claro */
+  --card: oklch(0.97 0.003 265);
+  --card-foreground: oklch(0.186 0.029 271);
+  --muted: oklch(0.97 0.003 265);
+  --muted-foreground: oklch(0.498 0.026 274);
+  --secondary: oklch(0.935 0.005 268);
+  --secondary-foreground: oklch(0.186 0.029 271);
+  /* accent = fondo neutro de hover de shadcn (no es el amarillo) */
+  --accent: oklch(0.946 0.004 271);
+  --accent-foreground: oklch(0.186 0.029 271);
+
+  /* Azul pista: acción */
+  --primary: oklch(0.491 0.216 264.5);
+  --primary-foreground: oklch(1 0 0);
+  --primary-soft: oklch(0.95 0.03 264);
+
+  /* Amarillo pelota: solo acento puntual, siempre con texto tinta */
+  --highlight: oklch(0.89 0.176 107.4);
+  --highlight-foreground: oklch(0.186 0.029 271);
+
+  /* Bloques de tinta para cifras */
+  --ink: oklch(0.186 0.029 271);
+  --ink-foreground: oklch(1 0 0);
+  --ink-muted: oklch(0.783 0.018 271);
+  --ink-line: oklch(0.32 0.025 271);
+
+  --destructive: oklch(0.558 0.184 29);
+  --destructive-foreground: oklch(1 0 0);
+  --destructive-soft: oklch(0.955 0.025 29);
+  --border: oklch(0.928 0.006 264.5);
+  --input: oklch(0.928 0.006 264.5);
+  --ring: oklch(0.491 0.216 264.5);
+  --court-line: oklch(1 0 0);
+  --strava: oklch(0.64 0.21 37);
+
+  --chart-1: oklch(0.491 0.216 264.5);
+  --chart-2: oklch(0.186 0.029 271);
+  --chart-3: oklch(0.89 0.176 107.4);
+  --chart-4: oklch(0.651 0.023 271);
+  --chart-5: oklch(0.558 0.184 29);
+
+  --sidebar: oklch(0.97 0.003 265);
+  --sidebar-foreground: oklch(0.186 0.029 271);
+  --sidebar-primary: oklch(0.491 0.216 264.5);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.946 0.004 271);
+  --sidebar-accent-foreground: oklch(0.186 0.029 271);
+  --sidebar-border: oklch(0.928 0.006 264.5);
+  --sidebar-ring: oklch(0.491 0.216 264.5);
+
+  /* Única sombra: separa la barra flotante del contenido, sin brillo */
+  --shadow-float: 0 6px 24px -12px color-mix(in oklab, var(--foreground) 30%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overscroll-behavior-y: none;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    background-color: var(--highlight);
+    color: var(--highlight-foreground);
+  }
+}
+
+/* Cifras y marcadores: tipografía de titulares con números tabulares */
+@utility font-score {
+  font-family: var(--font-display);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Titular enorme y muy apretado */
+@utility headline {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.1;
+}
+
+@layer components {
+  /* Campo de formulario: gris claro, sin borde visible hasta el foco */
+  .field {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    border-radius: 1rem;
+    border: 1px solid transparent;
+    background-color: var(--card);
+    color: var(--foreground);
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    transition:
+      border-color 120ms,
+      background-color 120ms;
+  }
+  .field::placeholder {
+    color: var(--muted-foreground);
+  }
+  .field:focus-visible {
+    outline: none;
+    border-color: var(--primary);
+    background-color: var(--background);
+  }
+
+  /* Etiqueta pequeña encima de un campo o sección */
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+  }
+}
+
+button,
+a,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button[class],
+a.bg-primary,
+a.bg-secondary,
+a.bg-highlight,
+a.bg-ink {
+  border-radius: 999px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (min-width: 900px) {
+  .bandeja-shell {
+    max-width: 1080px;
+  }
+  .bandeja-main {
+    max-width: 680px;
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.story-checkerboard {
+  background-color: var(--muted);
+  background-image: conic-gradient(
+    var(--border) 25%,
+    transparent 0 50%,
+    var(--border) 0 75%,
+    transparent 0
+  );
+  background-size: 16px 16px;
+}
+.story-preview {
+  height: min(42dvh, 390px);
+  max-width: 100%;
+}
+.story-template-list {
+  max-height: min(42dvh, 390px);
+}
+
+/* Shared hierarchy and safe areas for browser and standalone use. */
+.bandeja-header {
+  padding-top: max(1rem, env(safe-area-inset-top));
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+.bandeja-main h1 {
+  font-size: 1.875rem;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+.bandeja-main h2,
+.bandeja-main h3 {
+  font-size: 1.125rem;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.bandeja-main section {
+  scroll-margin-top: 6rem;
+}
+.more-details summary::-webkit-details-marker {
+  display: none;
+}
+.field,
+input,
+textarea,
+select {
+  font-size: 1rem;
+}
+.field {
+  min-width: 0;
+}
+
+.score-row > span:first-child {
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
+}
+.score-row > span:nth-child(3) {
+  display: none;
+}
+.score-row > div {
+  min-width: 0;
+}
+.story-modal {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+.bandeja-main {
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+}
+
+@keyframes story-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

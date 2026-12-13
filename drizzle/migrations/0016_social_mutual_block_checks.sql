@@ -1,0 +1,6 @@
+CREATE FUNCTION public.social_pair_allowed(_a uuid,_b uuid) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$ SELECT auth.uid() IS NOT NULL AND auth.uid() IN (_a,_b) AND NOT EXISTS(select 1 from public.blocks b where (b.blocker_id=_a AND b.blocked_id=_b) OR (b.blocker_id=_b AND b.blocked_id=_a)) $$;
+REVOKE EXECUTE ON FUNCTION public.social_pair_allowed(uuid,uuid) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.social_pair_allowed(uuid,uuid) TO authenticated,service_role;
+ALTER POLICY "Participants read challenges" ON public.challenges USING (((select auth.uid())=challenger_id OR (select auth.uid())=opponent_id) AND public.social_pair_allowed(challenger_id,opponent_id));
+ALTER POLICY "Players create challenges" ON public.challenges WITH CHECK(challenger_id=(select auth.uid()) AND status='pending' AND club_id IS NULL AND scheduled_at IS NULL AND NOT booking_confirmed AND public.social_pair_allowed(challenger_id,opponent_id));
+ALTER POLICY "Active followed stories" ON public.stories USING(user_id=(select auth.uid()) OR (expires_at>now() AND user_id IN(select following_id from public.follows where follower_id=(select auth.uid())) AND public.social_pair_allowed(user_id,(select auth.uid()))));

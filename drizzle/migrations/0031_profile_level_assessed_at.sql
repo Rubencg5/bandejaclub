@@ -1,0 +1,1 @@
+ALTER TABLE public.profiles ADD COLUMN level_assessed_at timestamptz;

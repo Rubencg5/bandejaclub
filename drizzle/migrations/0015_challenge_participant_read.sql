@@ -1,0 +1,1 @@
+ALTER POLICY "Participants read challenges" ON public.challenges USING (((select auth.uid())=challenger_id OR (select auth.uid())=opponent_id) AND NOT EXISTS(select 1 from public.blocks b where (b.blocker_id=challenges.challenger_id AND b.blocked_id=challenges.opponent_id) OR (b.blocker_id=challenges.opponent_id AND b.blocked_id=challenges.challenger_id)));
