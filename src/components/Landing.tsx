@@ -7,9 +7,9 @@ import { useVoiceCoach } from "@/hooks/use-voice-coach";
 import { useAuthSession } from "@/lib/auth-context";
 import { DEMO_SECONDS } from "@/lib/voice-coach";
 import { WAITLIST_LEVELS, waitlistSchema } from "@/lib/waitlist";
-import feedShot from "@/assets/landing-feed.png.asset.json";
-import matchShot from "@/assets/landing-partido.png.asset.json";
-import rankingShot from "@/assets/landing-ranking.png.asset.json";
+const feedShot = { url: "/landing/landing-feed.png" };
+const matchShot = { url: "/landing/landing-partido.png" };
+const rankingShot = { url: "/landing/landing-perfil.png" };
 
 type Coach = ReturnType<typeof useVoiceCoach>;
 
@@ -321,8 +321,8 @@ export function Landing() {
               <img
                 src={feedShot.url}
                 alt="Pantalla de inicio de Bandeja con el botón para anotar partido"
-                width={390}
-                height={844}
+                width={500}
+                height={1082}
                 fetchPriority="high"
                 className="h-auto w-full rounded-[34px]"
               />
@@ -345,8 +345,8 @@ export function Landing() {
                 src={matchShot.url}
                 alt="Detalle de un partido anotado en Bandeja"
                 loading="lazy"
-                width={390}
-                height={844}
+                width={500}
+                height={1082}
                 className="mb-4 h-[300px] w-full rounded-[20px] object-cover object-top"
               />
               <h3 className="font-display text-[26px] font-extrabold tracking-[-0.03em]">Anota</h3>
@@ -357,10 +357,10 @@ export function Landing() {
             <article className="flex flex-col rounded-[28px] bg-card p-5">
               <img
                 src={rankingShot.url}
-                alt="Ranking de un grupo de amigos en Bandeja"
+                alt="Perfil de un jugador con su nivel y sus estadísticas en Bandeja"
                 loading="lazy"
-                width={390}
-                height={844}
+                width={500}
+                height={1082}
                 className="mb-4 h-[300px] w-full rounded-[20px] object-cover object-top"
               />
               <h3 className="font-display text-[26px] font-extrabold tracking-[-0.03em]">Sube al número 1</h3>
