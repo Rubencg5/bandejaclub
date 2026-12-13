@@ -569,6 +569,10 @@ function RegistrarPage() {
               setSelectedClubId(c.id);
               setClubName(formatClubWithMunicipality(c.name, c.municipality ?? c.city));
             }}
+            onSelectExternalClub={(c) => {
+              setSelectedClubId(null);
+              setClubName(formatClubWithMunicipality(c.name, c.municipality));
+            }}
             onProposeClub={async (name, municipality) => {
               if (!user) return;
               const { data: created, error } = await supabase

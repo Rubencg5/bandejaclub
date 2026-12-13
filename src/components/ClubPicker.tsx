@@ -1,8 +1,16 @@
-import { useMemo, useState } from "react";
-import { MapPin, Plus, Search } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Globe, MapPin, Plus, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { filterAndSortClubs, formatClubWithMunicipality, type ClubOption } from "@/lib/clubs";
+import { fetchPadelClubsFromOverpass, type ExternalClub } from "@/lib/overpass";
+
+const norm = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .trim();
 
 export function ClubPicker({
   clubs,
@@ -10,6 +18,7 @@ export function ClubPicker({
   selectedClubId,
   clubName,
   onSelectClub,
+  onSelectExternalClub,
   onProposeClub,
   canPropose,
 }: {
@@ -18,6 +27,7 @@ export function ClubPicker({
   selectedClubId: string | null;
   clubName: string;
   onSelectClub: (club: ClubOption) => void;
+  onSelectExternalClub?: (club: ExternalClub) => void;
   onProposeClub: (name: string, municipality: string) => Promise<void>;
   canPropose: boolean;
 }) {
@@ -32,6 +42,29 @@ export function ClubPicker({
     () => filterAndSortClubs(clubs, query, recentClubIds).slice(0, 12),
     [clubs, query, recentClubIds],
   );
+
+  // Base de datos externa real: clubes de pádel de OpenStreetMap, consultados en vivo (Overpass).
+  const [external, setExternal] = useState<ExternalClub[]>([]);
+  const [externalState, setExternalState] = useState<"idle" | "loading" | "ok" | "error">("idle");
+  useEffect(() => {
+    if (!open || !onSelectExternalClub || externalState !== "idle") return;
+    setExternalState("loading");
+    fetchPadelClubsFromOverpass()
+      .then((list) => {
+        setExternal(list);
+        setExternalState("ok");
+      })
+      .catch(() => setExternalState("error"));
+  }, [open, onSelectExternalClub, externalState]);
+
+  const externalResults = useMemo(() => {
+    const q = norm(query);
+    const known = new Set(clubs.map((c) => norm(c.name)));
+    return external
+      .filter((c) => !known.has(norm(c.name)))
+      .filter((c) => !q || norm(`${c.name} ${c.municipality ?? ""}`).includes(q))
+      .slice(0, 8);
+  }, [external, clubs, query]);
 
   const handlePropose = async () => {
     if (propName.trim().length < 2) return;
@@ -98,6 +131,43 @@ export function ClubPicker({
             <p className="px-3 py-2 text-xs text-muted-foreground">
               No encontramos ese club en el listado de Valencia.
             </p>
+          )}
+          {onSelectExternalClub && (
+            <div className="mt-1 border-t border-border pt-1">
+              <p className="flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                <Globe className="h-3 w-3" />
+                OpenStreetMap · en vivo
+              </p>
+              {externalState === "loading" && (
+                <p className="px-3 py-1 text-xs text-muted-foreground">Consultando clubes de pádel…</p>
+              )}
+              {externalState === "error" && (
+                <p className="px-3 py-1 text-xs text-muted-foreground">
+                  No se pudo consultar OpenStreetMap ahora mismo.
+                </p>
+              )}
+              {externalState === "ok" && externalResults.length === 0 && (
+                <p className="px-3 py-1 text-xs text-muted-foreground">Sin más coincidencias.</p>
+              )}
+              {externalResults.map((c) => (
+                <button
+                  key={c.osmId}
+                  type="button"
+                  onClick={() => {
+                    onSelectExternalClub(c);
+                    setQuery(formatClubWithMunicipality(c.name, c.municipality));
+                    setOpen(false);
+                  }}
+                  className="flex w-full items-center justify-between gap-2 rounded-md px-3 py-2 text-left text-sm transition-colors hover:bg-card"
+                >
+                  <span className="flex min-w-0 items-center gap-2">
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-primary" />
+                    <span className="truncate">{c.name}</span>
+                  </span>
+                  <span className="shrink-0 text-xs text-muted-foreground">{c.municipality ?? "OSM"}</span>
+                </button>
+              ))}
+            </div>
           )}
           {canPropose && (
             <button
